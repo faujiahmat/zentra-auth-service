@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"os"
 	"os/signal"
 	"syscall"
@@ -20,8 +19,6 @@ func handleCloseApp(closeCH chan struct{}) {
 func main() {
 	closeCH := make(chan struct{})
 	handleCloseApp(closeCH)
-
-	fmt.Println("hello world")
 
 	<-closeCH
 }
