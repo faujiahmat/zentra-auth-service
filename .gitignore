@@ -1,3 +1,7 @@
 .env*
 dummy*.*
 cmd/main
+oauth-client-secret.json
+script.sh
+workspace
+app.log

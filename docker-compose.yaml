@@ -15,7 +15,7 @@ services:
     networks:
       zentra-auth-service-network:
         ipv4_address: 172.38.0.11
-    command: ['redis-server', '/usr/local/etc/redis/redis.conf']
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
     restart: on-failure
 
   zentra-auth-service-redis-node-2:
@@ -34,7 +34,7 @@ services:
     networks:
       zentra-auth-service-network:
         ipv4_address: 172.38.0.12
-    command: ['redis-server', '/usr/local/etc/redis/redis.conf']
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
     restart: on-failure
 
   zentra-auth-service-redis-node-3:
@@ -53,7 +53,7 @@ services:
     networks:
       zentra-auth-service-network:
         ipv4_address: 172.38.0.13
-    command: ['redis-server', '/usr/local/etc/redis/redis.conf']
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
     restart: on-failure
 
   zentra-auth-service-redis-node-4:
@@ -72,7 +72,7 @@ services:
     networks:
       zentra-auth-service-network:
         ipv4_address: 172.38.0.14
-    command: ['redis-server', '/usr/local/etc/redis/redis.conf']
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
     restart: on-failure
 
   zentra-auth-service-redis-node-5:
@@ -91,7 +91,7 @@ services:
     networks:
       zentra-auth-service-network:
         ipv4_address: 172.38.0.15
-    command: ['redis-server', '/usr/local/etc/redis/redis.conf']
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
     restart: on-failure
 
   zentra-auth-service-redis-node-6:
@@ -110,7 +110,7 @@ services:
     networks:
       zentra-auth-service-network:
         ipv4_address: 172.38.0.16
-    command: ['redis-server', '/usr/local/etc/redis/redis.conf']
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
     restart: on-failure
 
   zentra-auth-service-redisinsight:
@@ -120,6 +120,28 @@ services:
       - 5540:5540
     networks:
       - zentra-auth-service-network
+  zentra-auth-service:
+    image: zentra-auth-service:latest
+    container_name: zentra-auth-service
+    ports:
+      - "3200:3200"
+      - "4200:4200"
+    networks:
+      - zentra-network
+      - zentra-auth-service-network
+    depends_on:
+      - zentra-auth-service-redis-node-1
+      - zentra-auth-service-redis-node-2
+      - zentra-auth-service-redis-node-3
+      - zentra-auth-service-redis-node-4
+      - zentra-auth-service-redis-node-5
+      - zentra-auth-service-redis-node-6
+    environment:
+      - ZENTRA_APP_STATUS=DEVELOPMENT
+      - ZENTRA_AUTH_SERVICE_WORKSPACE=/app/workspace
+    volumes:
+      - ./workspace:/app/workspace
+    restart: on-failure
 
 volumes:
   zentra-auth-service-redis-node-1:
