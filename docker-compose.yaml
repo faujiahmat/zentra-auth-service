@@ -137,10 +137,12 @@ services:
       - zentra-auth-service-redis-node-5
       - zentra-auth-service-redis-node-6
     environment:
-      - ZENTRA_APP_STATUS=DEVELOPMENT
-      - ZENTRA_AUTH_SERVICE_WORKSPACE=/app/workspace
+      - ZENTRA_APP_STATUS=PRODUCTION
+      - ZENTRA_CONFIG_ADDRESS=[vault_address]
+      - ZENTRA_CONFIG_TOKEN=[vault_token]
     volumes:
       - ./workspace:/app/workspace
+      - zentra-auth-service-logs:/app
     restart: on-failure
 
 volumes:
@@ -156,6 +158,8 @@ volumes:
     name: zentra-auth-service-redis-node-5
   zentra-auth-service-redis-node-6:
     name: zentra-auth-service-redis-node-6
+  zentra-auth-service-logs:
+    name: zentra-auth-service-logs
 
 networks:
   zentra-network:
